@@ -1,7 +1,4 @@
-* AI agent queries window runs agent queries as if the user ran them, can be saved in the workspace and keeps the last N queries per tab; permitted servers can be limited by a saved filter
-* Running AI agent queries are shown in the MCP status bar widget and can be cancelled there, or with Stop in the AI agent queries window
-* AI agent queries window: shows queries which agents run on background connections together with their results (Settings, AI Agent (MCP) tab, or the MCP status bar widget)
-* MCP server for AI agents (Claude Code, GitHub Copilot, Cursor, etc.): agents can read and edit tabs, read results and run queries on permitted servers after confirmation in Studio. See Settings, AI Agent (MCP) tab
+* (Experimental) MCP server for AI agents (Claude Code, GitHub Copilot, Cursor, etc.): agents can read and edit tabs, read results and run queries on permitted servers after confirmation in Studio (Settings, AI Agent (MCP) tab). The MCP widget in the status bar shows connected agents and running queries (which can be cancelled), and gives access to query permissions, the AI agent queries window and the MCP log
 * Style schemas: predefined Light and Dark schemas, user-defined schemas, and a remembered schema for every Look and Feel
 * Server background color can be "Default" to follow the style schema
 * Adding search in all opened tabs dialog
