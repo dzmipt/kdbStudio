@@ -592,7 +592,7 @@ public class StudioTools {
         if (resultId != null) builder.append("Result id: ").append(resultId).append(" (shown in Studio)\n");
         builder.append("Execution time: ").append(time).append(" ms\n");
         builder.append("Type: ").append(ResultRenderer.kind(obj));
-        if (obj != null) builder.append(", count: ").append(String.format("%,d", ResultRenderer.rowCount(obj)));
+        if (obj != null) builder.append(", count: ").append(String.format(Locale.US, "%,d", ResultRenderer.rowCount(obj)));
         builder.append("\n\n");
         builder.append(ResultRenderer.renderText(obj, maxRows, maxChars));
         return ResultRenderer.limit(builder.toString(), maxChars);

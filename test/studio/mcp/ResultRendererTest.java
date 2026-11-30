@@ -94,7 +94,7 @@ public class ResultRendererTest {
         long[] values = new long[100_000];
         for (int i = 0; i < values.length; i++) values[i] = i;
         String text = ResultRenderer.renderText(new K.KLongVector(values), 5, 10_000);
-        assertEquals("0 1 2 3 4 ...\n... (5 of 100,000 items shown)".replace("\n", System.lineSeparator()), text);
+        assertEquals("0 1 2 3 4 ...\n... (5 of 100,000 items shown)", text);
 
         K.KList list = new K.KList(new K.KLongVector(values), new K.KSymbol("a"), new K.KLong(1));
         text = ResultRenderer.renderText(list, 2, 10_000);

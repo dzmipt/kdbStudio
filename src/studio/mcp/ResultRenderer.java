@@ -5,6 +5,7 @@ import studio.kdb.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Renders kdb objects for agents as text or JSON, limiting the output size.
@@ -97,7 +98,7 @@ public class ResultRenderer {
         int count = obj instanceof K.KBaseVector ? obj.count() : 0;
         formatLimited(builder, obj, maxItems, maxChars, true);
         if (obj instanceof K.KBaseVector && !(obj instanceof K.KString) && count > maxItems) {
-            builder.append(String.format("%n... (%,d of %,d items shown)", maxItems, count));
+            builder.append(String.format(Locale.US, "\n... (%,d of %,d items shown)", maxItems, count));
         }
         return builder.toString();
     }
@@ -186,7 +187,7 @@ public class ResultRenderer {
             }
         }
         if (shown < rows) {
-            builder.append(String.format("... (%,d of %,d rows shown)%n", shown, rows));
+            builder.append(String.format(Locale.US, "... (%,d of %,d rows shown)\n", shown, rows));
         }
         return builder.toString();
     }
