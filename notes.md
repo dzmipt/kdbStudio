@@ -1,3 +1,4 @@
+* MCP server for AI agents - agents can run queries, read and edit tabs, read results. The MCP widget in the status bar shows connected agents, running queries, and gives access to query permissions.
 * Style schemas: predefined Light and Dark schemas, user-defined schemas, and a remembered schema for every Look and Feel
 * Server background color can be "Default" to follow the style schema
 * Adding search in all opened tabs dialog

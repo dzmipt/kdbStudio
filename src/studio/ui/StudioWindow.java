@@ -101,6 +101,18 @@ public class StudioWindow extends StudioFrame {
     public static final Config CONFIG = Config.getInstance();
     private final List<Server> serverHistory = CONFIG.getServerHistory();
 
+    // The window which shows queries executed by AI agents on background connections
+    private boolean agentWindow = false;
+
+    public boolean isAgentWindow() {
+        return agentWindow;
+    }
+
+    // Should be called before the window is initialized
+    void setAgentWindow(boolean agentWindow) {
+        this.agentWindow = agentWindow;
+    }
+
     public int nextEditorNameIndex() {
         return editorNameIndex++;
     }
@@ -130,7 +142,9 @@ public class StudioWindow extends StudioFrame {
     }
 
     public void refreshFrameTitle() {
-        StringBuilder frameTitleBuilder = new StringBuilder(getCaption());
+        StringBuilder frameTitleBuilder = new StringBuilder();
+        if (agentWindow) frameTitleBuilder.append("[AI agent queries] ");
+        frameTitleBuilder.append(getCaption());
         frameTitleBuilder.append(" ");
 
         frameTitleBuilder.append("Studio for kdb+ ").append(Lm.version);
@@ -566,7 +580,13 @@ public class StudioWindow extends StudioFrame {
     }
 
     public static void settings() {
+        settings(null);
+    }
+
+    // page - the title of the tab to be selected; null for the first one
+    public static void settings(String page) {
         SettingsDialog dialog = new SettingsDialog(WindowFactory.getActiveWindow());
+        if (page != null) dialog.selectPage(page);
         dialog.alignAndShow();
         if (dialog.getResult() == CANCELLED) return;
 
@@ -623,12 +643,16 @@ public class StudioWindow extends StudioFrame {
             WorkspaceSaver.setEnabled(true);
         }
         WorkspaceSaver.save(getWorkspace());
+        // close connections of AI agents' background queries
+        studio.mcp.McpService.getInstance().shutdown();
         CONFIG.exit();
     }
 
     public void close() {
-        // If this is the last window, we need to properly persist workspace
-        if (WindowFactory.allStudioWindows().size() == 1) {
+        // If this is the last window (the AI agent window doesn't count), we need to properly persist workspace
+        long regularWindows = WindowFactory.allStudioWindows().stream().filter(w -> !w.isAgentWindow()).count();
+        boolean last = WindowFactory.allStudioWindows().size() == 1 || (!agentWindow && regularWindows == 1);
+        if (last) {
             quit();
         } else {
             boolean result = execute(editorTab -> editorTab.getEditorsPanel().closeTab(editorTab));
@@ -1253,7 +1277,11 @@ public class StudioWindow extends StudioFrame {
 
     public static void loadWorkspace(Workspace workspace) {
         for (Workspace.TopWindow window: workspace.getWindows()) {
-            WindowFactory.newStudioWindow(window);
+            if (window.isAgentWindow()) {
+                studio.mcp.ui.AgentQueriesWindow.attach(WindowFactory.newAgentWindow(window, true));
+            } else {
+                WindowFactory.newStudioWindow(window);
+            }
         }
 
         List<StudioWindow> windows = WindowFactory.allStudioWindows();
@@ -1400,9 +1428,10 @@ public class StudioWindow extends StudioFrame {
         return (ResultTab) resultsPane.getSelectedComponent();
     }
 
-    public void addResultTab(QueryResult queryResult, String tooltip) {
+    public ResultTab addResultTab(QueryResult queryResult, String tooltip) {
         ResultTab tab = new ResultTab(this, queryResult);
         tab.addInto(resultsPane, getTooltipText(tooltip, queryResult.getKMessage()));
+        return tab;
     }
 
     private static String getTooltipText(String tooltip, KMessage message) {
@@ -1433,7 +1462,10 @@ public class StudioWindow extends StudioFrame {
         Window activeWindow = KeyboardFocusManager.getCurrentKeyboardFocusManager().getActiveWindow();
 
         WindowFactory.forEach(window -> {
+            // the AI agent window is saved only if configured
+            if (window.isAgentWindow() && !Config.getInstance().getBoolean(Config.MCP_SAVE_AGENT_WINDOW)) return;
             Workspace.TopWindow workspaceWindow = workspace.addWindow(window == activeWindow)
+                .setAgentWindow(window.isAgentWindow())
                 .setResultDividerLocation(Util.getDividerLocation(window.splitpane))
                 .setLocation(window.getBounds())
                 .setServerListBounds(window.getServerList().getBounds());

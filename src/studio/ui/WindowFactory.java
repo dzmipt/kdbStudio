@@ -63,6 +63,26 @@ public class WindowFactory {
         return window;
     }
 
+    /**
+     * The window for queries from AI agents. It is not saved in the workspace.
+     * @param focus false - the window doesn't take the focus when it appears
+     */
+    public static StudioWindow newAgentWindow(boolean focus) {
+        return newAgentWindow(new Workspace.TopWindow(Server.NO_SERVER, null), focus);
+    }
+
+    // The AI agent window from the workspace
+    public static StudioWindow newAgentWindow(Workspace.TopWindow workspaceWindow, boolean focus) {
+        StudioWindow window = new StudioWindow();
+        window.setAgentWindow(true);
+        window.setAutoRequestFocus(focus);
+        newFrame(window);
+        studioWindows.add(window);
+        window.init(workspaceWindow);
+        window.setAutoRequestFocus(true);
+        return window;
+    }
+
     public static StudioWindow getActiveWindow() {
         return activeWindow;
     }
