@@ -127,6 +127,7 @@ public class StudioWindow extends StudioFrame {
 
     private String getCaption() {
         StringBuilder caption = new StringBuilder();
+        if (agentWindow) caption.append("[AI agent queries] ");
         caption.append(editor.getTitle());
         if (editor.isModified()) caption.append(" (not saved)");
 
@@ -143,7 +144,6 @@ public class StudioWindow extends StudioFrame {
 
     public void refreshFrameTitle() {
         StringBuilder frameTitleBuilder = new StringBuilder();
-        if (agentWindow) frameTitleBuilder.append("[AI agent queries] ");
         frameTitleBuilder.append(getCaption());
         frameTitleBuilder.append(" ");
 
