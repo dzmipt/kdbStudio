@@ -273,7 +273,11 @@ tasks.register('postPublish', Exec) {
     def token = Base64.encoder.encodeToString("${pubUsername}:${pubPassword}".bytes)
 
     // Execute curl command
+    // -4: the staging API keys repositories by client IP; Gradle uploads over IPv4,
+    //     so curl must use IPv4 too (otherwise "No repository found for .../<IPv6>").
+    // --fail-with-body: make the build fail on an HTTP error instead of reporting success.
     commandLine 'curl',
+            '-4', '--fail-with-body', '-sS',
             '-X', 'POST',
             url,
             '-H', 'accept: */*',
