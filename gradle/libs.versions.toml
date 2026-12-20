@@ -19,7 +19,7 @@ poi = { module = "org.apache.poi:poi", version.ref = "poi" }
 poi-ooxml = { module = "org.apache.poi:poi-ooxml", version.ref = "poi" }
 
 jna = "net.java.dev.jna:jna:5.19.1"
-fontchooser = "org.drjekyll:fontchooser:3.1.0"
+fontchooser = "org.drjekyll:fontchooser:3.1.2"
 gson = "com.google.code.gson:gson:2.15.0"
 
 flatlaf = { module = "com.formdev:flatlaf", version.ref = "flatlaf" }
