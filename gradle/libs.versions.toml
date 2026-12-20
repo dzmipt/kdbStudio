@@ -1,6 +1,6 @@
 [versions]
 log4j = "2.26.1"
-poi = "6.0.0"
+poi = "6.0.1"
 flatlaf = "3.8"
 
 [libraries]
